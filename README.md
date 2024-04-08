@@ -23,7 +23,7 @@ This application exposes the following settings:
 - `EVENT_ADMIN_SEARCH_FIELDS` allows the user to configure search fields in the admin. This must be a list
 - `EVENT_ADMIN_FILTER_FIELDS` allows the user to configure filter fields in the admin. This must be a list
 - `PAGINATE_EVENTS_BY` allows user to determine how many events to paginate by on the index page. Applies to time directed queryset. This must be an int
-- `DEFAULT_TIME_DIRECTION` chose from one of the following options - "", "upcoming" & "previous" ("" is default and pulls all published events)
+- `DEFAULT_TIME_DIRECTION` chose from one of the following options - PAST, FUTURE & ANYTIME
 
 By default the app will use the templates that are defined inside the app directory itself. However if you wish to override which template is used you will need to create a directory in the projects template directory
 The structure should look something like this:
