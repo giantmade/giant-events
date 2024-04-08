@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.test import Client, RequestFactory
 from django.urls import reverse
 from django.utils import timezone
@@ -86,14 +87,14 @@ class TestEventView:
         event_index = EventIndex()
         event_index.request = response.wsgi_request
 
-        assert event_index.time_direction == "previous"
+        assert event_index.time_direction == settings.PAST
 
     def test_get_queryset(self, client, future_event_instance, past_event_instance):
         """
         Test the context update returns published events queryset
         """
 
-        url = reverse("events:index") + "?upcoming"
+        url = f"{reverse('events:index')}?{settings.FUTURE}"
         response = client.get(url)
 
         event_index = EventIndex()

@@ -16,10 +16,10 @@ class EventIndex(ListView):
 
     @property
     def time_direction(self):
-        if "previous" in self.request.GET:
-            return "previous"
-        elif "upcoming" in self.request.GET:
-            return "upcoming"
+        if settings.PAST in self.request.GET:
+            return settings.PAST
+        elif settings.FUTURE in self.request.GET:
+            return settings.FUTURE
         else:
             return settings.DEFAULT_TIME_DIRECTION
 
@@ -28,15 +28,15 @@ class EventIndex(ListView):
         Override get method here to allow us to filter using tags
         """
         time_direction_mapping = {
-            "previous": Event.objects.past(user=self.request.user).order_by(
-                "-start_at", "-publish_at"
+            settings.PAST: Event.objects.past(user=self.request.user).order_by(
+                "-start_at", "-publish_at",
             ),
-            "upcoming": Event.objects.future(user=self.request.user).order_by(
-                "start_at", "-publish_at"
+            settings.FUTURE: Event.objects.future(user=self.request.user).order_by(
+                "start_at", "-publish_at",
             ),
-            "": Event.objects.published(user=self.request.user).order_by("-publish_at"),
+            "default": Event.objects.published(user=self.request.user).order_by("-publish_at"),
         }
-        return time_direction_mapping.get(self.time_direction)
+        return time_direction_mapping.get(self.time_direction, time_direction_mapping.get("default"))
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
