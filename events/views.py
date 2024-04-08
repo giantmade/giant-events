@@ -14,12 +14,17 @@ class EventIndex(ListView):
     template_name = "events/index.html"
     paginate_by = settings.PAGINATE_EVENTS_BY
 
+    class TimeDirection:
+        FUTURE = "future"
+        PAST = "past"
+        ANYTIME = "anytime"
+
     @property
     def time_direction(self):
-        if settings.PAST in self.request.GET:
-            return settings.PAST
-        elif settings.FUTURE in self.request.GET:
-            return settings.FUTURE
+        if self.TimeDirection.PAST in self.request.GET:
+            return self.TimeDirection.PAST
+        elif self.TimeDirection.FUTURE in self.request.GET:
+            return self.TimeDirection.FUTURE
         else:
             return settings.DEFAULT_TIME_DIRECTION
 
@@ -27,16 +32,17 @@ class EventIndex(ListView):
         """
         Override get method here to allow us to filter using tags
         """
-        time_direction_mapping = {
-            settings.PAST: Event.objects.past(user=self.request.user).order_by(
+        time_direction_queryset_mapping = {
+            self.TimeDirection.PAST: Event.objects.past(user=self.request.user).order_by(
                 "-start_at", "-publish_at",
             ),
-            settings.FUTURE: Event.objects.future(user=self.request.user).order_by(
+            self.TimeDirection.FUTURE: Event.objects.future(user=self.request.user).order_by(
                 "start_at", "-publish_at",
             ),
             "default": Event.objects.published(user=self.request.user).order_by("-publish_at"),
         }
-        return time_direction_mapping.get(self.time_direction, time_direction_mapping.get("default"))
+        default = time_direction_queryset_mapping.get("default")
+        return time_direction_queryset_mapping.get(self.time_direction, default)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

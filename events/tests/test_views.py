@@ -1,7 +1,5 @@
-from django.conf import settings
-from django.test import Client, RequestFactory
+from django.test import Client
 from django.urls import reverse
-from django.utils import timezone
 
 import pytest
 from events import models
@@ -81,20 +79,20 @@ class TestEventView:
         Test the context update returns published events queryset
         """
 
-        url = reverse("events:index") + "?previous"
+        url = f"{reverse('events:index')}?{EventIndex.TimeDirection.PAST}"
         response = client.get(url)
 
         event_index = EventIndex()
         event_index.request = response.wsgi_request
 
-        assert event_index.time_direction == settings.PAST
+        assert event_index.time_direction == EventIndex.TimeDirection.PAST
 
     def test_get_queryset(self, client, future_event_instance, past_event_instance):
         """
         Test the context update returns published events queryset
         """
 
-        url = f"{reverse('events:index')}?{settings.FUTURE}"
+        url = f"{reverse('events:index')}?{EventIndex.TimeDirection.FUTURE}"
         response = client.get(url)
 
         event_index = EventIndex()

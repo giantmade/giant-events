@@ -1,3 +1,4 @@
+import os
 
 SECRET_KEY = "giant-events"
 
@@ -55,10 +56,6 @@ LANGUAGES = [
     ('en-gb', 'English'),
 ]
 
-# Time direction reference constants
-PAST = "previous"
-FUTURE = "upcoming"
-ANYTIME = "anytime"
 
 PAGINATE_EVENTS_BY = 10
-DEFAULT_TIME_DIRECTION = ANYTIME  # chose between any of the Time direction constants
+DEFAULT_TIME_DIRECTION = os.environ.get("DEFAULT_TIME_DIRECTION")  # chose between any of the Time direction constants
