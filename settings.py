@@ -54,3 +54,6 @@ LANGUAGE_CODE = 'en-gb'
 LANGUAGES = [
     ('en-gb', 'English'),
 ]
+
+PAGINATE_EVENTS_BY = 10
+DEFAULT_TIME_DIRECTION = ""  # chose between "", "upcoming" & "previous" - "" gets all published events
