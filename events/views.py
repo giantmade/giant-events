@@ -30,7 +30,6 @@ class EventIndex(ListView):
 
     @property
     def extra_context(self):
-        # TODO django 3.2 class based views update by this property, need to test on higher versions
         return {"time_direction": self.time_direction}
 
     def get_queryset(self):
