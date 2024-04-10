@@ -1,3 +1,9 @@
+## 0.3.0.1
+- Context variable not being pulled through was fixed (django 3.2 ListView)
+
+## 0.3.0.0
+- Paginated results split into past/ future events.
+
 ## 0.2.8.1
 - Corrected ordering in the index view to be based upon start date instead of publish date.
 

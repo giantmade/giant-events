@@ -28,6 +28,10 @@ class EventIndex(ListView):
         else:
             return settings.DEFAULT_TIME_DIRECTION
 
+    @property
+    def extra_context(self):
+        return {"time_direction": self.time_direction}
+
     def get_queryset(self):
         """
         Override get method here to allow us to filter using tags
@@ -43,12 +47,6 @@ class EventIndex(ListView):
         }
         default = time_direction_queryset_mapping.get("default")
         return time_direction_queryset_mapping.get(self.time_direction, default)
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context["time_direction"] = self.time_direction
-
-        return context
 
 
 class EventDetail(DetailView):
