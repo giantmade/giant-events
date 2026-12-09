@@ -8,7 +8,7 @@ This will include the basic formatting and functionality such as model creation 
 
 To install with the package manager, run:
 
-    $ poetry add giant-events
+    $ uv add giant-events
 
 You should then add `"events", "easy_thumbnails" and "filer"` to the `INSTALLED_APPS` in `base.py`.  
 
@@ -55,12 +55,12 @@ If you want to customize the urls to include a different path and/or templates, 
  
  ## Publishing
  
- Publishing a package with poetry is incredibly easy. Once you have checked that the version number has been updated (not the same as a previous version) then you only need to run two commands.
+ Publishing a package with uv is incredibly easy. Once you have checked that the version number has been updated (not the same as a previous version) then you only need to run two commands.
  
-    $ `poetry build` 
+    $ `uv build` 
 
 will package the project up for you into a way that can be published.
  
-    $ `poetry publish`
+    $ `uv publish`
 
 will publish the package to PyPi. You will need to enter the username and password for the account which can be found in the company password manager
