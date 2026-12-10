@@ -50,12 +50,14 @@ MIDDLEWARE = [
 
 SITE_ID = 1
 
-LANGUAGE_CODE = 'en-gb'
+LANGUAGE_CODE = "en-gb"
 
 LANGUAGES = [
-    ('en-gb', 'English'),
+    ("en-gb", "English"),
 ]
 
 
 PAGINATE_EVENTS_BY = 10
-DEFAULT_TIME_DIRECTION = os.environ.get("DEFAULT_TIME_DIRECTION")  # chose between any of the Time direction constants
+DEFAULT_TIME_DIRECTION = os.environ.get(
+    "DEFAULT_TIME_DIRECTION"
+)  # chose between any of the Time direction constants

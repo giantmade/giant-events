@@ -38,10 +38,12 @@ class EventIndex(ListView):
         """
         time_direction_queryset_mapping = {
             self.TimeDirection.PAST: Event.objects.past(user=self.request.user).order_by(
-                "-start_at", "-publish_at",
+                "-start_at",
+                "-publish_at",
             ),
             self.TimeDirection.FUTURE: Event.objects.future(user=self.request.user).order_by(
-                "start_at", "-publish_at",
+                "start_at",
+                "-publish_at",
             ),
             "default": Event.objects.published(user=self.request.user).order_by("-publish_at"),
         }

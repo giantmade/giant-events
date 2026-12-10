@@ -1,11 +1,10 @@
 from django.test import Client
 from django.urls import reverse
-
+from django.utils import timezone
 import pytest
+
 from events import models
 from events.views import EventIndex
-
-from .conftest import *
 
 
 @pytest.mark.django_db
@@ -57,9 +56,7 @@ class TestEventView:
         Test to check that an unpublished event returns a 404
         """
         client = Client()
-        response = client.get(
-            reverse("events:detail", kwargs={"slug": unpublished_event.slug})
-        )
+        response = client.get(reverse("events:detail", kwargs={"slug": unpublished_event.slug}))
 
         assert response.status_code == 404
 
@@ -100,6 +97,5 @@ class TestEventView:
 
         event_queryset = event_index.get_queryset()
         assert (
-            future_event_instance in event_queryset
-            and past_event_instance not in event_queryset
+            future_event_instance in event_queryset and past_event_instance not in event_queryset
         )

@@ -1,7 +1,7 @@
-from django.contrib import admin
 from django.conf import settings
+from django.contrib import admin
 
-from .models import Event, Tag, Location
+from .models import Event, Location, Tag
 
 
 @admin.register(Tag)
