@@ -64,9 +64,7 @@ class EventQuerySet(PublishingQuerySetMixin):
         the future as some events don't have end dates.
         """
         now = timezone.now()
-        return self.published(user=user).filter(
-            Q(start_at__gte=now) | Q(end_at__gte=now)
-        )
+        return self.published(user=user).filter(Q(start_at__gte=now) | Q(end_at__gte=now))
 
     def past(self, user=None):
         """
