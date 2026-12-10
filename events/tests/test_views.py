@@ -1,11 +1,10 @@
 from django.test import Client
 from django.urls import reverse
+from django.utils import timezone
 import pytest
 
 from events import models
 from events.views import EventIndex
-
-from .conftest import *
 
 
 @pytest.mark.django_db

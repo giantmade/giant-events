@@ -1,8 +1,7 @@
+from django.utils import timezone
 import pytest
 
 from events.models import Event, Tag
-
-from .conftest import *
 
 
 class TestTag:
